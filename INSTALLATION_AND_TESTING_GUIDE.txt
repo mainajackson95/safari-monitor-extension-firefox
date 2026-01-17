@@ -1,0 +1,166 @@
+═══════════════════════════════════════════════════════════════════════
+  🚀 QUICK START GUIDE - SAFARI BOOKINGS MONITOR
+═══════════════════════════════════════════════════════════════════════
+
+📦 STEP 1: INSTALL EXTENSION IN FIREFOX
+═══════════════════════════════════════════════════════════════════════
+
+1. Open Firefox browser
+
+2. Type in address bar:
+   about:debugging#/runtime/this-firefox
+
+3. Click "Load Temporary Add-on..." button
+
+4. Navigate to your extension folder:
+   /opt/lampp/htdocs/DStuxnet/safari-monitor-extension-firefox/
+
+5. Select the file: manifest.json
+
+6. ✅ Extension loaded! You should see it in your toolbar
+
+⚠️  NOTE: Temporary extensions are removed when Firefox closes.
+    You'll need to reload it each time you restart Firefox.
+
+═══════════════════════════════════════════════════════════════════════
+  ⚙️ STEP 2: CONFIGURE TELEGRAM SETTINGS
+═══════════════════════════════════════════════════════════════════════
+
+1. Click the extension icon in Firefox toolbar
+
+2. Click "Settings" button
+
+3. Fill in your Telegram configuration:
+   ✓ Enable Telegram notifications (check the box)
+   ✓ Bot Token: Your Telegram bot token
+   ✓ Chat ID: Your Telegram chat ID
+
+4. Click "Save Settings"
+
+5. Click "Test Telegram" to verify it works
+
+═══════════════════════════════════════════════════════════════════════
+  🧪 STEP 3: TEST WITH TEST FILE (OPTIONAL)
+═══════════════════════════════════════════════════════════════════════
+
+Before testing live, you can test the data extraction:
+
+1. Open in browser:
+   file:///opt/lampp/htdocs/DStuxnet/safari-monitor-extension-firefox/tmp_rovodev_test_complete_flow.html
+
+2. Click "Run Complete Flow Test"
+
+3. Review the results:
+   ✓ Check extracted data is correct
+   ✓ Review Telegram message preview
+   ✓ Verify all fields are present
+
+═══════════════════════════════════════════════════════════════════════
+  🌐 STEP 4: TEST WITH REAL SAFARI BOOKINGS SITE
+═══════════════════════════════════════════════════════════════════════
+
+1. Log into Safari Bookings operators panel
+
+2. Go to the requests page:
+   https://operators.safaribookings.com/requests?pt=today&st=still-open
+
+3. The extension should start monitoring automatically
+
+4. Open browser console (F12) to see logs:
+   • Look for "Safari Monitor: Started successfully"
+   • Check for "Safari Monitor: Found X total requests"
+
+5. To test notification:
+   
+   Option A - Clear known requests:
+   • Click extension icon
+   • Click "Clear Known Requests"
+   • The extension will treat all current requests as new
+   • You should receive Telegram notifications
+   
+   Option B - Wait for real new request:
+   • Just wait for a genuine new request to arrive
+   • Extension checks every 30 seconds
+
+═══════════════════════════════════════════════════════════════════════
+  🔍 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════
+
+Problem: No notifications received
+──────────────────────────────────────────────────────────────────────
+✓ Check extension is loaded (about:debugging)
+✓ Check you're on the correct page (requests?pt=today&st=still-open)
+✓ Check Telegram settings are correct (Test Telegram button)
+✓ Check browser console (F12) for errors
+✓ Try clearing known requests and waiting 30 seconds
+
+Problem: Extension not detecting new requests
+──────────────────────────────────────────────────────────────────────
+✓ Check monitoring is enabled (extension icon shows status)
+✓ Reload the page
+✓ Check console for error messages
+✓ Verify table structure hasn't changed
+
+Problem: Telegram message missing tour details
+──────────────────────────────────────────────────────────────────────
+✓ Ensure you're logged into Safari Bookings
+✓ Check console for "Failed to fetch quote details" errors
+✓ Verify the details URL is accessible
+✓ Check network tab (F12) for failed requests
+
+═══════════════════════════════════════════════════════════════════════
+  📊 WHAT TO EXPECT IN TELEGRAM
+═══════════════════════════════════════════════════════════════════════
+
+You'll receive a formatted message with:
+
+━━━━━━━━━━━━━━━━━━
+*Request 1*
+━━━━━━━━━━━━━━━━━━
+
+📋 *Ref. No.:* 1029014
+👤 *Customer:* Sarah Bräunig
+📧 *Email:* sarah_manuchao@yahoo.de
+🌍 *Country:* Germany
+
+🎯 *Tour:* 4-Day Classic Safari to Tarangire-Serengeti & Ngorongoro
+👥 *Travelers:* 2 adults
+📅 *Travel Date:* 09-06-2026 _(flexible)_
+💰 *Estimated Value:* $2990 / €2550
+
+💬 *Client's Request:*
+_[Customer's message here...]_
+
+🔗 [View Full Request](https://operators.safaribookings.com/requests/1029014)
+
+═══════════════════════════════════════════════════════════════════════
+  🐛 DEBUG COMMANDS (Browser Console)
+═══════════════════════════════════════════════════════════════════════
+
+Open browser console (F12) and try these:
+
+// Check monitoring status
+safariMonitor.getStatus()
+
+// Show all requests in table
+safariMonitor.showAllRequests()
+
+// Clear known requests (forces notifications)
+safariMonitor.clearKnownRequests()
+
+// Force a scan
+safariMonitor.scanForNewRequests()
+
+// Test ID extraction
+safariMonitor.testIdExtraction()
+
+═══════════════════════════════════════════════════════════════════════
+  📝 NEED HELP?
+═══════════════════════════════════════════════════════════════════════
+
+Check these files for more information:
+• IMPLEMENTATION_SUMMARY.txt - Technical details of changes
+• FIREFOX_INSTALLATION_HELP.md - Detailed Firefox setup
+• TELEGRAM_TESTING_GUIDE.md - Telegram configuration help
+
+═══════════════════════════════════════════════════════════════════════

@@ -1,0 +1,209 @@
+═══════════════════════════════════════════════════════════════════════
+  SAFARI BOOKINGS MONITOR - TELEGRAM NOTIFICATION ENHANCEMENT
+═══════════════════════════════════════════════════════════════════════
+
+DATE: January 6, 2026
+IMPLEMENTATION: Enhanced Telegram Notifications with Detailed Quote Information
+
+═══════════════════════════════════════════════════════════════════════
+  WHAT WAS CHANGED
+═══════════════════════════════════════════════════════════════════════
+
+1. CONTENT.JS - Data Extraction Enhancement
+   ────────────────────────────────────────────────────────────────────
+   
+   ✅ Updated extractRequestData() function:
+      • Extract data from table: .tour-table.requests-table
+      • Parse tbody: .requests-table-body  
+      • Parse rows: tr.list
+      • Extract date from visible text (not hidden span)
+      • Extract customer name from <strong> tag
+      • Extract email from link text
+      • Extract reference number from .refnr span
+      • Extract country from flag image
+      • Capture data-enquiry-id and data-hash for detail fetching
+      
+   ✅ Added fetchQuoteDetails() function:
+      • Fetches detailed information from showenquiry endpoint
+      • URL format: /requests/showenquiry?e={enquiry_id}&h={hash}
+      • Parses HTML response to extract:
+        ★ Tour name and URL
+        ★ Number of travelers (cleaned)
+        ★ Travel date (converted to DD-MM-YYYY format)
+        ★ Date flexibility indicator
+        ★ Client's request message
+        ★ Estimated value (USD and EUR)
+   
+   ✅ Updated handleNewRequests() function:
+      • Made async to support fetching
+      • Fetches detailed info for each new request
+      • Enriches request data with tour details
+      • Passes complete data to background script
+
+2. BACKGROUND.JS - Telegram Message Formatting
+   ────────────────────────────────────────────────────────────────────
+   
+   ✅ Enhanced Telegram message format to include:
+      
+      Basic Info:
+      • 📋 Reference Number
+      • 👤 Customer Name  
+      • 📧 Email Address
+      • 🌍 Country
+      
+      Tour Details:
+      • 🎯 Tour Name
+      • 👥 Number of Travelers
+      • 📅 Travel Date (DD-MM-YYYY format)
+      • 💰 Estimated Value (USD / EUR)
+      
+      Client Communication:
+      • 💬 Client's Request (truncated to 200 chars)
+      • 🔗 Direct link to full request
+      
+   ✅ Message improvements:
+      • Added visual separators for readability
+      • Limited to 3 detailed requests per message
+      • Smart truncation of long client messages
+      • Better formatted with emojis and structure
+
+═══════════════════════════════════════════════════════════════════════
+  TECHNICAL DETAILS
+═══════════════════════════════════════════════════════════════════════
+
+Data Flow:
+──────────
+1. Content script detects new row in table
+2. Extracts basic info (name, email, ref no, date, country)
+3. Captures enquiry ID and hash from link attributes
+4. Constructs details URL: showenquiry?e={id}&h={hash}
+5. Fetches detailed HTML page
+6. Parses HTML using DOMParser
+7. Extracts tour, travelers, travel date, client request, value
+8. Merges detailed data with basic data
+9. Sends enriched data to background script
+10. Background formats and sends to Telegram
+
+Date Conversion:
+────────────────
+Input:  "Start on Jun 9, 2026"
+Output: "09-06-2026" (DD-MM-YYYY format)
+
+Travelers Parsing:
+──────────────────
+Input:  "2 adults (18+)"
+Output: "2 adults"
+
+Value Extraction:
+─────────────────
+Input:  "$2,990" and "€ 2.550"
+Output: "2990" and "2550"
+
+═══════════════════════════════════════════════════════════════════════
+  FILES MODIFIED
+═══════════════════════════════════════════════════════════════════════
+
+✓ content.js       - Enhanced data extraction + new fetch function
+✓ background.js    - Enhanced Telegram message formatting
+
+═══════════════════════════════════════════════════════════════════════
+  TEST FILES CREATED
+═══════════════════════════════════════════════════════════════════════
+
+✓ tmp_rovodev_test_complete_flow.html
+  • Complete integration test
+  • Mocks the Safari Bookings table structure
+  • Mocks the detailed quote HTML response
+  • Tests entire data flow from extraction to Telegram format
+  • Visual step-by-step progress indicators
+  • Displays formatted Telegram message preview
+
+═══════════════════════════════════════════════════════════════════════
+  HOW TO TEST
+═══════════════════════════════════════════════════════════════════════
+
+Option 1: Use Test File (Recommended for Development)
+──────────────────────────────────────────────────────
+1. Open tmp_rovodev_test_complete_flow.html in browser
+2. Click "Run Complete Flow Test"
+3. Review extracted data and Telegram message preview
+4. Check console for detailed logs
+
+Option 2: Install in Firefox and Test Live
+───────────────────────────────────────────
+1. Open Firefox and go to: about:debugging#/runtime/this-firefox
+2. Click "Load Temporary Add-on..."
+3. Navigate to extension folder and select manifest.json
+4. Configure Telegram settings (Bot Token, Chat ID)
+5. Go to: https://operators.safaribookings.com/requests?pt=today&st=still-open
+6. Wait for new request or clear known requests to test
+
+═══════════════════════════════════════════════════════════════════════
+  TELEGRAM MESSAGE EXAMPLE
+═══════════════════════════════════════════════════════════════════════
+
+🔔 *New Safari Bookings Request!*
+
+━━━━━━━━━━━━━━━━━━
+*Request 1*
+━━━━━━━━━━━━━━━━━━
+
+📋 *Ref. No.:* 1029014
+👤 *Customer:* Sarah Bräunig
+📧 *Email:* sarah_manuchao@yahoo.de
+🌍 *Country:* Germany
+
+🎯 *Tour:* 4-Day Classic Safari to Tarangire-Serengeti & Ngorongoro
+👥 *Travelers:* 2 adults
+📅 *Travel Date:* 09-06-2026 _(flexible)_
+💰 *Estimated Value:* $2990 / €2550
+
+💬 *Client's Request:*
+_Hello
+
+We would like to go on a safari for our honeymoon. Could you send us an offer?
+
+Kind regards
+Sarah_
+
+🔗 [View Full Request](https://operators.safaribookings.com/requests/1029014)
+
+⏰ 1/6/2026, 10:30:45 PM
+🔗 [Open Requests Page](https://operators.safaribookings.com/requests?pt=today&st=still-open)
+
+═══════════════════════════════════════════════════════════════════════
+  IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════════════
+
+⚠️  Authentication Required:
+    The extension must be logged into Safari Bookings operators panel
+    to fetch detailed quote information. The fetch uses credentials: 'include'
+    to send cookies with the request.
+
+⚠️  Rate Limiting:
+    Multiple simultaneous requests will fetch details concurrently using
+    Promise.all(). Consider adding rate limiting if many requests arrive
+    at once.
+
+⚠️  Message Length:
+    - Limited to 3 detailed requests per Telegram message
+    - Client requests truncated to 200 characters
+    - This prevents Telegram API message length limits
+
+⚠️  Error Handling:
+    If detail fetching fails, the extension falls back to sending basic
+    information (name, email, ref no, country, date) without tour details.
+
+═══════════════════════════════════════════════════════════════════════
+  NEXT STEPS
+═══════════════════════════════════════════════════════════════════════
+
+1. Test the extension with real Safari Bookings data
+2. Verify Telegram notifications are received correctly
+3. Adjust message format if needed (emojis, truncation limits, etc.)
+4. Consider adding configuration options for:
+   • Number of requests per message (currently 3)
+   • Client message truncation length (currently 200)
+   • Which fields to include in notifications
+
+═══════════════════════════════════════════════════════════════════════

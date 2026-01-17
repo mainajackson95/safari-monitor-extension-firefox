@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Telegram Diagnostics</title>
+    <meta charset="utf-8">
+    <style>
+        body { 
+            font-family: Arial, sans-serif;
+            padding: 20px; 
+            background: #1e1e1e; 
+            color: #d4d4d4; 
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 { color: #4EC9B0; }
+        h2 { color: #569CD6; margin-top: 30px; }
+        .section { 
+            background: #252526; 
+            padding: 20px; 
+            margin: 15px 0; 
+            border-radius: 8px;
+            border-left: 4px solid #007ACC;
+        }
+        .success { color: #4EC9B0; }
+        .error { color: #F48771; }
+        .warning { color: #CE9178; }
+        button { 
+            padding: 12px 24px; 
+            margin: 5px; 
+            cursor: pointer;
+            background: #007ACC;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button:hover { background: #005A9E; }
+        pre { 
+            background: #1e1e1e; 
+            padding: 15px; 
+            border-left: 3px solid #007ACC; 
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        input[type="text"] {
+            padding: 8px;
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            color: #d4d4d4;
+            border-radius: 4px;
+            font-family: monospace;
+            width: 100%;
+            margin: 5px 0;
+        }
+        label { display: block; margin: 10px 0; }
+        #debugInfo { 
+            background: #1e1e1e; 
+            padding: 10px; 
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Telegram Diagnostics</h1>
+    <div id="debugInfo">Loading...</div>
+    
+    <div class="section">
+        <h2>📋 Step 1: Check Configuration</h2>
+        <button id="btnCheckConfig">🔍 Check Config</button>
+        <div id="configResult"></div>
+    </div>
+    
+    <div class="section">
+        <h2>📤 Step 2: Test Telegram API</h2>
+        <label>Bot Token: <input type="text" id="botToken" placeholder="123456789:ABC..."></label>
+        <label>Chat ID: <input type="text" id="chatId" placeholder="123456789"></label>
+        <button id="btnTestTelegram">📤 Send Test</button>
+        <div id="telegramResult"></div>
+    </div>
+    
+    <div class="section">
+        <h2>🎯 Step 3: Simulate Notification</h2>
+        <button id="btnSimulate">🚀 Simulate</button>
+        <div id="simulateResult"></div>
+    </div>
+    
+    <div class="section">
+        <h2>🔍 Step 4: Test Telegram with Stored Credentials</h2>
+        <p>This will test Telegram using the credentials from your settings.</p>
+        <button id="btnTestStored">📤 Test with Stored Credentials</button>
+        <div id="testStoredResult"></div>
+    </div>
+    
+    <div class="section">
+        <h2>🔎 Step 5: Request Background Script Config</h2>
+        <p>This will ask the background script what config it has loaded.</p>
+        <button id="btnGetBgConfig">📋 Get Background Config</button>
+        <div id="bgConfigResult"></div>
+    </div>
+    
+    <div class="section">
+        <h2>⚙️ Quick Actions</h2>
+        <button id="btnSettings">⚙️ Settings</button>
+        <button id="btnReloadConfig">🔄 Reload Background Config</button>
+        <button id="btnDebug">🔧 Background Console</button>
+    </div>
+
+    <script src="browser-polyfill.js"></script>
+    <script src="diagnostic.js"></script>
+</body>
+</html>

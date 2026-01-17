@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safari Monitor Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            margin: 0;
+        }
+        
+        .help-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: #667eea;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: #5568d3;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .telegram-guide {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        
+        .telegram-guide ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .telegram-guide li {
+            margin-bottom: 8px;
+        }
+        
+        .telegram-guide code {
+            background: #e0e0e0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .test-section {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Safari Monitor Settings</h1>
+            <p>Configure notifications and integrations</p>
+        </div>
+        
+        <div class="content">
+            <div id="alertContainer"></div>
+            
+            <!-- Notification Settings -->
+            <div class="section">
+                <h2>🔔 Notification Settings</h2>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="desktopNotif" checked>
+                    <label for="desktopNotif">Enable desktop notifications</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="soundNotif" checked>
+                    <label for="soundNotif">Enable notification sound</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="soundVolume">Sound Volume (0-100)</label>
+                    <input type="number" id="soundVolume" min="0" max="100" value="80">
+                    <div class="help-text">Adjust notification sound volume</div>
+                </div>
+                
+                <div class="test-section">
+                    <button class="btn btn-secondary" id="testSound">🔊 Test Sound</button>
+                </div>
+            </div>
+            
+            <!-- Telegram Settings -->
+            <div class="section">
+                <h2>📱 Telegram Integration</h2>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="telegramEnabled">
+                    <label for="telegramEnabled">Enable Telegram notifications</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="botToken">Bot Token</label>
+                    <input type="text" id="botToken" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz">
+                    <div class="help-text">Your Telegram bot token from @BotFather</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chatId">Chat ID</label>
+                    <input type="text" id="chatId" placeholder="123456789">
+                    <div class="help-text">Your Telegram chat ID</div>
+                </div>
+                
+                <div class="telegram-guide">
+                    <strong>📖 How to get Telegram credentials:</strong>
+                    <ol>
+                        <li>Open Telegram and search for <code>@BotFather</code></li>
+                        <li>Send <code>/newbot</code> and follow instructions</li>
+                        <li>Copy the <strong>Bot Token</strong> (looks like: 123456789:ABC...)</li>
+                        <li>Search for <code>@userinfobot</code> on Telegram</li>
+                        <li>Send any message to get your <strong>Chat ID</strong></li>
+                        <li>Paste both values above</li>
+                    </ol>
+                </div>
+                
+                <div class="test-section">
+                    <button class="btn btn-secondary" id="testTelegram">📤 Send Test Message</button>
+                </div>
+            </div>
+            
+            <!-- Email Settings -->
+            <div class="section">
+                <h2>📧 Email Notifications</h2>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="emailEnabled">
+                    <label for="emailEnabled">Enable email notifications</label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailGatewayUrl">Email Gateway URL</label>
+                    <input type="url" id="emailGatewayUrl" placeholder="https://yourdomain.com/safari-monitor-emailer.php">
+                    <div class="help-text">URL to your PHP email gateway script</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailSecretKey">Secret Key</label>
+                    <input type="text" id="emailSecretKey" placeholder="your_secret_key_here">
+                    <div class="help-text">Secret key to secure your email gateway (set in the PHP script)</div>
+                </div>
+                
+                <div class="telegram-guide">
+                    <strong>📖 How to set up Email Gateway:</strong>
+                    <ol>
+                        <li>Upload <code>safari-monitor-emailer.php</code> to your website</li>
+                        <li>Edit the PHP file and update:
+                            <ul>
+                                <li><code>$recipient1</code> and <code>$recipient2</code> - Your 2 Gmail addresses</li>
+                                <li><code>$from_email</code> - Set to <code>noreply@yourdomain.com</code></li>
+                                <li><code>$secret_key</code> - Set a random secret key (e.g., "mySecret123")</li>
+                            </ul>
+                        </li>
+                        <li>Enter the full URL to the PHP script above (e.g., https://yourdomain.com/safari-monitor-emailer.php)</li>
+                        <li>Enter the same secret key you set in the PHP file</li>
+                        <li>Click "Test Email" to verify it works</li>
+                    </ol>
+                </div>
+                
+                <div class="test-section">
+                    <button class="btn btn-secondary" id="testEmail">📤 Send Test Email</button>
+                </div>
+            </div>
+            
+            <!-- Monitoring Settings -->
+            <div class="section">
+                <h2>🔍 Monitoring Settings</h2>
+                
+                <div class="form-group">
+                    <label for="checkInterval">Check Interval (seconds)</label>
+                    <input type="number" id="checkInterval" min="10" max="300" value="30">
+                    <div class="help-text">How often to scan the table (10-300 seconds)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="refreshInterval">Page Refresh Interval (seconds)</label>
+                    <input type="number" id="refreshInterval" min="10" max="300" value="30">
+                    <div class="help-text">How often to refresh the page (10-300 seconds)</div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="realTimeObserver" checked>
+                    <label for="realTimeObserver">Enable real-time detection (MutationObserver)</label>
+                </div>
+                <div class="help-text" style="margin-left: 30px; margin-top: -10px;">
+                    Detects changes instantly without waiting for interval
+                </div>
+            </div>
+            
+            <!-- Save Button -->
+            <button class="btn btn-primary" id="saveBtn">💾 Save Settings</button>
+        </div>
+    </div>
+    
+    <script src="browser-polyfill.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

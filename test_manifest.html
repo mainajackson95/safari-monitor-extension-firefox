@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firefox Manifest Validator</title>
+</head>
+<body>
+    <h1>Firefox Extension Validation</h1>
+    <div id="results"></div>
+    <script>
+        const issues = [];
+        
+        // Check Firefox version
+        const ua = navigator.userAgent;
+        const firefoxMatch = ua.match(/Firefox\/(\d+)/);
+        if (firefoxMatch) {
+            const version = parseInt(firefoxMatch[1]);
+            document.getElementById('results').innerHTML += `<p>✅ Firefox Version: ${version}</p>`;
+            if (version < 109) {
+                issues.push(`⚠️ Firefox ${version} detected. Manifest V3 requires Firefox 109+`);
+            }
+        }
+        
+        if (issues.length > 0) {
+            document.getElementById('results').innerHTML += '<h2>Issues Found:</h2>';
+            issues.forEach(issue => {
+                document.getElementById('results').innerHTML += `<p style="color: red">${issue}</p>`;
+            });
+        } else {
+            document.getElementById('results').innerHTML += '<p style="color: green">✅ No compatibility issues detected</p>';
+        }
+    </script>
+</body>
+</html>
